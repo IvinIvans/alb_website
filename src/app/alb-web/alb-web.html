@@ -1,0 +1,1264 @@
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+  crossorigin="anonymous"
+></script>
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+<link rel="stylesheet" href="./modal.css" />
+<!------------------------------------------------->
+
+<!--navigation bar-->
+<header class="navbar">
+  <div class="topbar container-fluid">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap">
+      <!-- LOGO -->
+      <div class="topbar-logo">
+        <a routerLink="/alb-web">
+          <img src="../../assets/alb-logo.svg" alt="ALB Logo" />
+        </a>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="d-flex align-items-center gap-4 topbar-contact">
+        <div class="d-flex align-items-center gap-2">
+          <img src="../../assets/telephone.svg" class="icon" />
+          <span>1-877-208-4405</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <img src="../../assets/envelope.svg" class="icon" />
+          <span>info@accuratelegalbilling.com</span>
+        </div>
+      </div>
+
+      <!------------------ MODAL 1 START ---------------------------->
+      <div
+        class="modal fade"
+        id="demoModal"
+        tabindex="-1"
+        aria-labelledby="demoModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <!-- Header -->
+            <div class="modal-header">
+              <h2 class="modal-title" id="demoModalLabel">Schedule Demo</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+              <form #demoForm="ngForm" (ngSubmit)="scheduleDemo(demoForm)">
+                <div class="row mb-3">
+                  <!-- First Name -->
+                  <div class="col">
+                    <label class="form-label">First Name*</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="firstName"
+                      [(ngModel)]="demoFormData.firstName"
+                      #firstName="ngModel"
+                      required
+                      [ngClass]="{ 'is-invalid': formSubmitAttempt && firstName.invalid }"
+                    />
+                    <div
+                      class="text-danger"
+                      *ngIf="firstName.invalid && (firstName.touched || formSubmitAttempt)"
+                    >
+                      First name is required
+                    </div>
+                  </div>
+
+                  <!-- Last Name -->
+                  <div class="col">
+                    <label class="form-label">Last Name*</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="lastName"
+                      [(ngModel)]="demoFormData.lastName"
+                      #lastName="ngModel"
+                      required
+                      [ngClass]="{ 'is-invalid': formSubmitAttempt && lastName.invalid }"
+                    />
+                    <div
+                      class="text-danger"
+                      *ngIf="lastName.invalid && (lastName.touched || formSubmitAttempt)"
+                    >
+                      Last name is required
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                  <label class="form-label">Email Address*</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    [(ngModel)]="demoFormData.email"
+                    #email="ngModel"
+                    required
+                    pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                    [ngClass]="{ 'is-invalid': formSubmitAttempt && email.invalid }"
+                  />
+                  <div
+                    class="text-danger"
+                    *ngIf="email.invalid && (email.touched || formSubmitAttempt)"
+                  >
+                    <div *ngIf="email.errors?.['required']">Email is required</div>
+                    <div *ngIf="email.errors?.['pattern']">Enter a valid email</div>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="mb-3">
+                  <label class="form-label">Phone*</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    name="phone"
+                    [(ngModel)]="demoFormData.phone"
+                    #phone="ngModel"
+                    required
+                    pattern="^[0-9]{10}$"
+                    (keypress)="allowNumbersOnly($event)"
+                    [ngClass]="{ 'is-invalid': formSubmitAttempt && phone.invalid }"
+                  />
+                  <div
+                    class="text-danger"
+                    *ngIf="phone.invalid && (phone.touched || formSubmitAttempt)"
+                  >
+                    <div *ngIf="phone.errors?.['required']">Phone number required</div>
+                    <div *ngIf="phone.errors?.['pattern']">Enter valid phone</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Company Name*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="company"
+                    [(ngModel)]="demoFormData.company"
+                    #company="ngModel"
+                    required
+                    [ngClass]="{ 'is-invalid': formSubmitAttempt && company.invalid }"
+                  />
+                  <div class="text-danger" *ngIf="company.invalid && formSubmitAttempt">
+                    Company name is required
+                  </div>
+                </div>
+
+                <!-- Hear About -->
+                <!-- Hear About (Select) -->
+                <div class="mb-3">
+                  <label class="form-label">How did you hear about ALB*</label>
+                  <select
+                    class="form-select"
+                    name="hearAbout"
+                    [(ngModel)]="demoFormData.hearAbout"
+                    #hearAbout="ngModel"
+                    required
+                    [ngClass]="{ 'is-invalid': formSubmitAttempt && hearAbout.invalid }"
+                  >
+                    <option value="">--Select--</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Sales/Conference">Sales / Conference</option>
+                    <option value="Web Search">Web Search</option>
+                    <option value="Social Media">Social Media</option>
+                    <option value="ALB Email">ALB Email</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="text-danger" *ngIf="hearAbout.invalid && formSubmitAttempt">
+                    Please select an option
+                  </div>
+                </div>
+
+                <!-- Date + Time Row -->
+                <div class="row mb-3">
+                  <!-- Demo Date -->
+                  <div class="col">
+                    <label class="form-label">Demo Date*</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      name="demoDate"
+                      [(ngModel)]="demoFormData.demoDate"
+                      #demoDate="ngModel"
+                      required
+                      [ngClass]="{ 'is-invalid': formSubmitAttempt && demoDate.invalid }"
+                    />
+                    <div class="text-danger" *ngIf="demoDate.invalid && formSubmitAttempt">
+                      Please select a date
+                    </div>
+                  </div>
+
+                  <!-- Demo Time -->
+                  <div class="col">
+                    <label class="form-label">Demo Time*</label>
+                    <input
+                      type="time"
+                      class="form-control"
+                      name="demoTime"
+                      [(ngModel)]="demoFormData.demoTime"
+                      #demoTime="ngModel"
+                      required
+                      [ngClass]="{ 'is-invalid': formSubmitAttempt && demoTime.invalid }"
+                    />
+                    <div class="text-danger" *ngIf="demoTime.invalid && formSubmitAttempt">
+                      Please select a time
+                    </div>
+                  </div>
+                </div>
+
+                <!-- General Error + Submit Button -->
+                <div class="text-center mt-3">
+                  <div class="text-danger mb-2" *ngIf="formSubmitAttempt && demoForm.invalid">
+                    Please fill in all required fields before scheduling!
+                  </div>
+                  <button type="submit" class="btn btn-primary schedule-btn">Schedule</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!------------------ MODAL 1 END ---------------------------->
+
+      <!------------------ MODAL 2 START (REPLACEMENT) ---------------------------->
+      <div class="modal fade" id="pricingModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+          <div class="modal-content pricing-modal">
+            <!-- Header -->
+            <div class="modal-header border-0">
+              <h2 class="modal-title w-100 text-center">REQUEST PRICING</h2>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+              <p class="text-center">
+                Fill out the form below and we will email you our pricing options within 24 hours.
+              </p>
+              <p class="text-center small">
+                “# Attorneys” refers only to the number of timekeepers who e-bill at your firm.
+              </p>
+
+              <form #pricingForm="ngForm" (ngSubmit)="requestPricing(pricingForm)" novalidate>
+                <!-- Row 1 -->
+                <div class="row mt-4">
+                  <div class="col-md-6 mb-4">
+                    <label>First Name*</label>
+                    <input
+                      class="form-control form-line"
+                      name="firstName"
+                      [(ngModel)]="pricingFormData.firstName"
+                      #firstName="ngModel"
+                      required
+                    />
+                    <div class="text-danger small" *ngIf="firstName.invalid && firstName.touched">
+                      First Name is required
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label>Last Name*</label>
+                    <input
+                      class="form-control form-line"
+                      name="lastName"
+                      [(ngModel)]="pricingFormData.lastName"
+                      #lastName="ngModel"
+                      required
+                    />
+                    <div class="text-danger small" *ngIf="lastName.invalid && lastName.touched">
+                      Last Name is required
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label>Email Address*</label>
+                    <input
+                      type="email"
+                      class="form-control form-line"
+                      name="email"
+                      [(ngModel)]="pricingFormData.email"
+                      #email="ngModel"
+                      required
+                      pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$"
+                    />
+                    <div class="text-danger small" *ngIf="email.invalid && email.touched">
+                      <div *ngIf="email.errors?.['required']">Email is required</div>
+                      <div *ngIf="email.errors?.['pattern']">Enter a valid .com email</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label>Phone*</label>
+                    <input
+                      type="tel"
+                      class="form-control form-line"
+                      name="phone"
+                      [(ngModel)]="pricingFormData.phone"
+                      #phone="ngModel"
+                      required
+                      pattern="^[0-9]{10}$"
+                      (keypress)="allowNumbersOnly($event)"
+                    />
+                    <div class="text-danger small" *ngIf="phone.invalid && phone.touched">
+                      <div *ngIf="phone.errors?.['required']">Phone is required</div>
+                      <div *ngIf="phone.errors?.['pattern']">Enter a valid 10-digit number</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label>Company Name*</label>
+                    <input
+                      class="form-control form-line"
+                      name="company"
+                      [(ngModel)]="pricingFormData.company"
+                      #company="ngModel"
+                      required
+                    />
+                    <div class="text-danger small" *ngIf="company.invalid && company.touched">
+                      Company Name is required
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label>How did you hear about ALB?*</label>
+                    <select
+                      class="form-select form-line"
+                      name="hearAbout"
+                      [(ngModel)]="pricingFormData.hearAbout"
+                      #hearAbout="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>Referral</option>
+                      <option>Sales / Conference</option>
+                      <option>Web Search</option>
+                      <option>Social Media</option>
+                      <option>ALB Email</option>
+                      <option>Other</option>
+                    </select>
+                    <div class="text-danger small" *ngIf="hearAbout.invalid && hearAbout.touched">
+                      Please select an option
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label>Average E-billing Reduction*</label>
+                    <select
+                      class="form-select form-line"
+                      name="billingReduction"
+                      [(ngModel)]="pricingFormData.billingReduction"
+                      #billingReduction="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>0-5%</option>
+                      <option>5-10%</option>
+                      <option>10-20%</option>
+                      <option>20%+</option>
+                    </select>
+                    <div
+                      class="text-danger small"
+                      *ngIf="billingReduction.invalid && billingReduction.touched"
+                    >
+                      Please select a billing reduction
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label># of Attorneys*</label>
+                    <select
+                      class="form-select form-line"
+                      name="attorneys"
+                      [(ngModel)]="pricingFormData.attorneys"
+                      #attorneys="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>1-10</option>
+                      <option>11-50</option>
+                      <option>51-100</option>
+                      <option>100+</option>
+                    </select>
+                    <div class="text-danger small" *ngIf="attorneys.invalid && attorneys.touched">
+                      Please select number of attorneys
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label>Current Time/Billing System*</label>
+                    <select
+                      class="form-select form-line"
+                      name="billingSystem"
+                      [(ngModel)]="pricingFormData.billingSystem"
+                      #billingSystem="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>Elite</option>
+                      <option>Aderant</option>
+                      <option>Clio</option>
+                      <option>Other</option>
+                    </select>
+                    <div
+                      class="text-danger small"
+                      *ngIf="billingSystem.invalid && billingSystem.touched"
+                    >
+                      Please select billing system
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label># of client Billing Guidelines*</label>
+                    <select
+                      class="form-select form-line"
+                      name="clientGuidelines"
+                      [(ngModel)]="pricingFormData.clientGuidelines"
+                      #clientGuidelines="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>1-10</option>
+                      <option>10-50</option>
+                      <option>50-100</option>
+                      <option>100+</option>
+                    </select>
+                    <div
+                      class="text-danger small"
+                      *ngIf="clientGuidelines.invalid && clientGuidelines.touched"
+                    >
+                      Please select client guidelines
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Terms -->
+                <div class="form-check text-center mt-3">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="terms"
+                    [(ngModel)]="pricingFormData.terms"
+                    #terms="ngModel"
+                    [required]="true"
+                  />
+                  <label class="form-check-label">
+                    I agree to the terms and conditions as set out by the user agreement.
+                  </label>
+                  <div class="text-danger small" *ngIf="terms.invalid && (terms.touched || pricingForm.submitted)">
+                    You must agree to terms
+                  </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="text-center mt-4">
+                  <button type="submit" class="btn submit-btn">SUBMIT REQUEST</button>
+                </div>
+
+                <p class="text-center text-danger mt-2 small">Fields marked * are mandatory</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!------------------ MODAL 2 END (REPLACEMENT) ---------------------------->
+
+      <!-- BUTTONS -->
+
+      <div class="d-flex gap-3 topbar-buttons">
+        <button class="btn btn-primary" (click)="openDemoModal()">Schedule a Demo</button>
+
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#pricingModal">
+          Request Pricing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="menu">
+    <ul>
+      <li><a routerLink="./law-firm-roi">Law Firm ROI</a></li>
+
+      <li class="dropdown">
+        <div class="drop-header">
+          About US <img class="arrow-down" src="../../assets/caret-down-fill.svg" />
+        </div>
+        <ul class="dropdown-content">
+        <li><a routerLink="./why-alb">Why ALB</a></li>
+        <li><a routerLink="./leadership">Leadership</a></li>
+        </ul>
+      </li>
+
+      <li><a routerLink="./partners">Partners</a></li>
+
+      <li class="dropdown">
+        <div class="drop-header">
+          Services <img class="arrow-down" src="../../assets/caret-down-fill.svg" />
+        </div>
+        <ul class="dropdown-content">
+          <li>
+            <a routerLink="/e_billing_services">E-BILLING SERVICES</a>
+          </li>
+          <li>
+            <a routerLink="/billing_guidelines">BILLING GUIDELINES</a>
+          </li>
+          <li>
+            <a routerLink="/consulting_service">CONSULTING SERVICE</a>
+          </li>
+          <li>
+            <a routerLink="/iim">IMPLEMENTATION, INTEGRATION & MIGRATION</a>
+          </li>
+          <li>
+            <a routerLink="/training">E-BILLING TRAINING</a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <div class="drop-header">
+          Products <img class="arrow-down" src="../../assets/caret-down-fill.svg" />
+        </div>
+        <ul class="dropdown-content">
+          <li>
+            <a routerLink="/alb1.0">ALB 1.0 AUTOMATED BILL REVEIW</a>
+          </li>
+          <li>
+            <a routerLink="/alb2.0">ALB 2.0 TIME ENTRY CLEANSING</a
+            >
+          </li>
+          <li><a routerLink="albhub">ALB HUB</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <div class="drop-header">
+          Resources <img class="arrow-down" src="../../assets/caret-down-fill.svg" />
+        </div>
+        <ul class="dropdown-content">
+          <li><a href="https://www.accuratelegalbilling.com/blog">BLOG</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/articles">ARTICLES</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/news">NEWS</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/whitepaper">WHITE PAPERS</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/e-flyers">E-FLYERS</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/podcast">PODCAST</a></li>
+        </ul>
+      </li>
+
+      <li><a routerLink="/careers">Careers</a></li>
+      <li><a routerLink="/contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!--hero-1-->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center py-5">
+      <div class="col-lg-6">
+        <h1 class="hero-1">AI-Driven Time Entry Creation, Cleansing & OCG Compliance</h1>
+        <p class="lead">
+          AI writes timekeeper's narratives throughout the day, so they can focus on legal work.
+          <br />
+          AI learns from attorneys and auto-corrects OCG Non-compliant entries.
+        </p>
+
+        <div class="d-grid gap-3 d-md-flex justify-content-md-start">
+          <button class="button1" (click)="openDemoModal()">Schedule a Demo</button>
+          <button class="button1" data-bs-toggle="modal" data-bs-target="#pricingModal">
+            Request Pricing
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--hero-2-->
+
+<section class="ai-section">
+  <div class="title-row">
+    <h2>ALB’s AI Algorithm Will</h2>
+    <div class="arrow">→</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <p>
+        AI automatically create draft time entries from your attorneys’ Outlook emails, calendars
+        and e-Docs.
+      </p>
+      <img src="../../assets/cpu.svg" />
+    </div>
+
+    <div class="card">
+      <p>
+        Cleanse attorneys’ time entries to ensure compliance with each client’s billing guidelines.
+      </p>
+      <img src="../../assets/graph-up-arrow.svg" />
+    </div>
+
+    <div class="card">
+      <p>Prevent e-billing reductions and minimize invoice rejections.</p>
+      <img src="../../assets/receipt.svg" />
+    </div>
+
+    <div class="card">
+      <p>Save attorneys’ billable hours otherwise spent on invoice appeals.</p>
+      <img src="../../assets/calendar2-date.svg" />
+    </div>
+
+    <div class="card">
+      <p>Increase firm revenue realization through accurate billing practices.</p>
+      <img src="../../assets/clipboard2-data.svg" />
+    </div>
+
+    <div class="card">
+      <p>Improve firm cash flow as invoices without cuts are paid faster.</p>
+      <img src="../../assets/cash-coin.svg" />
+    </div>
+  </div>
+</section>
+
+<!--hero-3-->
+<section class="stats-container">
+  <h2 class="stats-title">ALB AI OCG compliance increased law firm revenue realization</h2>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="currency">$</span>18.76M
+      <div class="year">In 2020</div>
+    </div>
+
+    <div class="stat-item">
+      <span class="currency">$</span>47.85M
+      <div class="year">In 2021</div>
+    </div>
+
+    <div class="stat-item">
+      <span class="currency">$</span>93.27M
+      <div class="year">In 2022</div>
+    </div>
+
+    <div class="stat-item">
+      <span class="currency">$</span>117.52M
+      <div class="year">In 2023</div>
+    </div>
+
+    <div class="stat-item last-item">
+      <span class="currency">$</span>261.M
+      <div class="year">In 2024</div>
+    </div>
+  </div>
+
+  <div class="stats-footer">
+    <h3>ALB is on track to save US firms</h3>
+    <div class="big-goal">
+      <span class="currency">$</span>456M <span class="year-goal">In 2030</span>
+    </div>
+  </div>
+</section>
+
+<!--hero-4-->
+<section class="impact-section">
+  <div class="container">
+    <h2 class="impact-title">
+      Our cutting-edge ai-powered solutions are designed to deliver
+      <span class="highlight">Meaningful Impact</span>
+    </h2>
+
+    <div class="divider-line"></div>
+
+    <div class="impact-grid">
+      <div class="impact-item">
+        <img src="../../assets/rocket-takeoff.svg" class="impact-icon" alt="Rocket" />
+        <span>Enhance productivity</span>
+      </div>
+      <div class="impact-divider"></div>
+
+      <div class="impact-item">
+        <img src="../../assets/leaf-fill.svg" class="impact-icon" alt="Efficiency" />
+        <span>Streamline efficiency</span>
+      </div>
+      <div class="impact-divider"></div>
+
+      <div class="impact-item">
+        <img src="../../assets/graph-up-arrow.svg" class="impact-icon" alt="Revenue" />
+        <span>Optimise revenue realisation</span>
+      </div>
+    </div>
+
+    <div class="impact-grid secondary-row">
+      <div class="impact-item">
+        <img src="../../assets/receipt.svg" class="impact-icon" alt="Regulations" />
+        <span>Ensure strict adherence to OCG regulations</span>
+      </div>
+      <div class="impact-divider"></div>
+
+      <div class="impact-item">
+        <img src="../../assets/house-heart-fill.svg" class="impact-icon" alt="Support" />
+        <span>Support law firms in daily operations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="integration-section">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div class="integration-text">
+      <p>
+        <strong class="highlight-text"
+          >ALB does not replace the firm billing & accounting platform</strong
+        >, but integrates with them in order to ensure that the timekeepers' entries are fully
+        compliant with each client’s billing guideline, hence preventing invoices reductions by
+        e-Billing vendors and eliminate write-offs.
+      </p>
+    </div>
+    <div class="integration-visual">
+      <img src="../../assets/hero-4image.jpg" alt="Integration Illustration" class="img-fluid" />
+    </div>
+  </div>
+</section>
+
+<!--hero5-->
+<section class="partners-section">
+  <div class="partners-header">
+    <h2 style="font-size: 50px">ALB Integrates With:</h2>
+  </div>
+
+  <div class="container">
+    <div class="logo-grid">
+      <div class="logo-card"><img src="../../assets/soluno logo.png" alt="Soluno" /></div>
+      <div class="logo-card"><img src="../../assets/tabs3 logo.png" alt="Tabs3" /></div>
+      <div class="logo-card"><img src="../../assets/clio logo.png" alt="Clio" /></div>
+      <div class="logo-card">
+        <img src="../../assets/coyote_analytics logo.png" alt="Coyote Analytics" />
+      </div>
+      <div class="logo-card"><img src="../../assets/Zola-suite-logo.jpg" alt="Zola Suite" /></div>
+      <div class="logo-card"><img src="../../assets/juris logo.png" alt="Juris" /></div>
+      <div class="logo-card"><img src="../../assets/surepoint.png" alt="SurePoint" /></div>
+      <div class="logo-card">
+        <img src="../../assets/rocket_matter_logo.webp" alt="Rocket Matter" />
+      </div>
+
+      <div class="logo-card"><img src="../../assets/AderantLogo.jpg" alt="Aderant" /></div>
+      <div class="logo-card"><img src="../../assets/intapp logo.png" alt="Intapp" /></div>
+      <div class="logo-card"><img src="../../assets/prolaw logo.png" alt="ProLaw" /></div>
+      <div class="logo-card"><img src="../../assets/timeslips-logo.webp" alt="TimeSlips" /></div>
+      <div class="logo-card"><img src="../../assets/meruscase.png" alt="MerusCase" /></div>
+      <div class="logo-card"><img src="../../assets/thomson logo.jpg" alt="Elite" /></div>
+      <div class="logo-card"><img src="../../assets/orion.webp" alt="Orion" /></div>
+      <div class="logo-card"><img src="../../assets/timesolv logo.webp" alt="TimeSolv" /></div>
+
+      <div class="logo-card"><img src="../../assets/elite3e logo.png" alt="Elite 3E" /></div>
+      <div class="logo-card"><img src="../../assets/cosmolex logo.png" alt="CosmoLex" /></div>
+      <div class="logo-card">
+        <img src="../../assets/practicepanther logo.png" alt="Practice Panther" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--hero-6-->
+<section class="trusted-section">
+  <h2 class="section-title" style="font-size: bold">
+    ALB Is The Trusted Name In Legal Billing Solutions
+  </h2>
+
+  <p class="section-subtitle" style="font-weight: bold">
+    We will customize and deliver an AI tool that meets your firm’s needs
+  </p>
+
+  <div class="cards-container">
+    <div class="card">
+      <h3>AI OCG Time Entry Creation</h3>
+      <p>AI writes timekeepers' narratives throughout the day, so they can focus on legal work.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <h3>AI OCG Time Entry Cleansing</h3>
+      <p>AI learns from attorneys and auto-corrects future entries.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <h3>Billing, E-Billing & Collection Services</h3>
+      <p>Expert billing and e-billing support for law firms.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <h3>FirmIQ</h3>
+      <p>Provides law firm leaders with clear financial metrics and actionable insights.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <h3>e-invoiceIQ</h3>
+      <p>One window for law firms to upload their invoices into various e-billing sites.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <h3>ELM Vendors Alliance</h3>
+      <p>A collaborative network advancing enterprise legal management and e-billing.</p>
+      <button>Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!--hero-7-->
+<section class="cta-section">
+  <div class="cta-container">
+    <div class="cta-content">
+      <h1>Grow your law firm with our comprehensive legal solutions</h1>
+
+      <p>Request A Demo Of Our AI Platform That Makes Time Entries Billing-Compliant</p>
+
+      <div class="cta-buttons">
+        <button class="btn-primary" (click)="openDemoModal()">Schedule a Demo ↗</button>
+        <button class="btn-secondary" data-bs-toggle="modal" data-bs-target="#pricingModal">
+          Request Pricing ↗
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<!--hero-8-->
+<section class="recognition-section">
+  <h2 class="recognition-title">Recognised for its Excellence by Industry Leaders</h2>
+
+  <div class="logo-slider">
+    <div class="logo-track">
+      <div class="recognition-card"><img src="../../assets/Achievements/alb iso.png" /></div>
+      <div class="recognition-card">
+        <img src="../../assets/Achievements/legaltech award.png" />
+      </div>
+      <a
+        href="https://www.capterra.com/p/182933/Accurate-Legal-Billing/"
+        target="_blank"
+        class="recognition-link"
+        ><div class="recognition-card"><img src="../../assets/Achievements/capterra.png" /></div
+      ></a>
+      <div class="recognition-card">
+        <img src="../../assets/Achievements/godaddy verifid.png" />
+      </div>
+      <a href="https://ledes.org/" target="_blank" class="recognition-link"
+        ><div class="recognition-card"><img src="../../assets/Achievements/ledes.png" /></div
+      ></a>
+      <a
+        href="https://artificial-intelligence.cfotechoutlook.com/vendor/accurate-legal-billing-no-more-reduction-in-legal-billing-cid-747-mid-76.html"
+        target="_blank"
+        class="recognition-link"
+      >
+        <div class="recognition-card"><img src="../../assets/Achievements/ai award.png" /></div
+      ></a>
+
+      <!-- duplicate logos for infinite loop -->
+
+      <div class="recognition-card"><img src="../../assets/Achievements/alb iso.png" /></div>
+      <div class="recognition-card">
+        <img src="../../assets/Achievements/legaltech award.png" />
+      </div>
+      <a
+        href="https://www.capterra.com/p/182933/Accurate-Legal-Billing/"
+        target="_blank"
+        class="recognition-link"
+        ><div class="recognition-card"><img src="../../assets/Achievements/capterra.png" /></div
+      ></a>
+      <div class="recognition-card">
+        <img src="../../assets/Achievements/godaddy verifid.png" />
+      </div>
+      <a href="https://ledes.org/" target="_blank" class="recognition-link"
+        ><div class="recognition-card"><img src="../../assets/Achievements/ledes.png" /></div
+      ></a>
+      <a
+        href="https://artificial-intelligence.cfotechoutlook.com/vendor/accurate-legal-billing-no-more-reduction-in-legal-billing-cid-747-mid-76.html"
+        target="_blank"
+        class="recognition-link"
+      >
+        <div class="recognition-card"><img src="../../assets/Achievements/ai award.png" /></div
+      ></a>
+
+      <!-- duplicate logos for infinite loop -->
+
+      <div class="recognition-card"><img src="../../assets/Achievements/alb iso.png" /></div>
+      <div class="recognition-card">
+        <img src="../../assets/Achievements/legaltech award.png" />
+      </div>
+      <a
+        href="https://www.capterra.com/p/182933/Accurate-Legal-Billing/"
+        target="_blank"
+        class="recognition-link"
+        ><div class="recognition-card"><img src="../../assets/Achievements/capterra.png" /></div
+      ></a>
+      <div class="recognition-card">
+        <img src="../../assets/Achievements/godaddy verifid.png" />
+      </div>
+      <a href="https://ledes.org/" target="_blank" class="recognition-link"
+        ><div class="recognition-card"><img src="../../assets/Achievements/ledes.png" /></div
+      ></a>
+      <a
+        href="https://artificial-intelligence.cfotechoutlook.com/vendor/accurate-legal-billing-no-more-reduction-in-legal-billing-cid-747-mid-76.html"
+        target="_blank"
+        class="recognition-link"
+      >
+        <div class="recognition-card"><img src="../../assets/Achievements/ai award.png" /></div
+      ></a>
+    </div>
+  </div>
+</section>
+
+<!--hero-9-->
+<div class="testimonial-container">
+  <!-- Testimonial 1 -->
+  <div class="testimonial-card" *ngIf="currentTestimonialIndex === 0">
+    <img src="../../assets/somegirl1.jpg" class="avatar" />
+
+    <h3>JULIE WILLIAMS</h3>
+    <h4>E-BILLING COORDINATOR AT A NYC LAW FIRM</h4>
+
+    <p>
+      What our firm loves so far the most about ALB is that since we started using ALB platform in
+      2019, we have seen zero reductions from e-billing vendors beside their usual bill review fees.
+    </p>
+  </div>
+
+  <!-- Testimonial 2 -->
+  <div class="testimonial-card" *ngIf="currentTestimonialIndex === 1">
+    <img src="../../assets/someone.jpg" class="avatar" />
+
+    <h3>MICHAEL SMITH</h3>
+    <h4>LEGAL OPERATIONS DIRECTOR</h4>
+
+    <p>
+      ALB has streamlined our billing workflow. The automation features helped our firm reduce
+      manual work and improved accuracy.
+    </p>
+  </div>
+
+  <!-- Testimonial 3 -->
+  <div class="testimonial-card" *ngIf="currentTestimonialIndex === 2">
+    <img src="../../assets/somegirl2.jpg" class="avatar" />
+
+    <h3>SARAH JOHNSON</h3>
+    <h4>FINANCE MANAGER</h4>
+
+    <p>
+      Since implementing ALB, our billing adjustments have decreased and our revenue realization has
+      improved significantly.
+    </p>
+  </div>
+</div>
+
+<div class="testimonial-dots">
+  <span class="dot" [class.active]="currentTestimonialIndex === 0" (click)="changeTestimonial(0)">
+  </span>
+
+  <span class="dot" [class.active]="currentTestimonialIndex === 1" (click)="changeTestimonial(1)">
+  </span>
+
+  <span class="dot" [class.active]="currentTestimonialIndex === 2" (click)="changeTestimonial(2)">
+  </span>
+</div>
+
+<!--hero-10-->
+
+<section class="faq-section">
+  <h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+
+  <div class="faq-container">
+    <!-- Question 1 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(0)">
+        <span class="faq-icon">{{ activeIndex === 0 ? '—' : '+' }}</span>
+
+        <h3>WHAT IS THE AI TIME ENTRY CLEANSING TOOL OFFERED BY ALB?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 0">
+        <p>
+          The AI Time Entry Cleansing Tool reviews, corrects, and enhances attorney time entries
+          using advanced algorithms. It identifies errors, billing guideline violations and improves
+          billing compliance.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(1)">
+        <span class="faq-icon">{{ activeIndex === 1 ? '—' : '+' }}</span>
+
+        <h3>HOW DOES ALB HELP LAW FIRMS IMPROVE BILLING EFFICIENCY?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 1">
+        <p>
+          ALB improves billing efficiency by automatically correcting time entries before invoices
+          are submitted to e-billing vendors.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(2)">
+        <span class="faq-icon">{{ activeIndex === 2 ? '—' : '+' }}</span>
+
+        <h3>WHAT ARE THE KEY FEATURES OFFERED BY ALB?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 2">
+        <p>
+          ALB provides AI-powered time entry creation, automated cleansing, billing guideline
+          compliance and revenue realization improvements.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(3)">
+        <span class="faq-icon">{{ activeIndex === 3 ? '—' : '+' }}</span>
+
+        <h3>Who can benefit from using ALB?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 3">
+        <p>
+          Gemini said ALB benefits law firms and legal professionals by using AI to automate time
+          entry creation and ensure billing compliance. It helps leadership gain financial insights
+          while allowing attorneys to focus on legal work instead of administrative tasks.
+          Ultimately, the platform eliminates invoice reductions and improves firm revenue
+          realization.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(4)">
+        <span class="faq-icon">{{ activeIndex === 4 ? '—' : '+' }}</span>
+
+        <h3>How does ALB ensure comlianc e wit carrier billing guidelines?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 4">
+        <p>
+          ALB ensures compliance by using real-time AI to validate legal invoices against specific
+          Outside Counsel Guidelines (OCGs) and insurance carrier rules. The system identifies
+          non-compliant entries—such as block billing or vague narratives—the moment they are
+          entered.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(5)">
+        <span class="faq-icon">{{ activeIndex === 5 ? '—' : '+' }}</span>
+
+        <h3>Does ALB support LEDES and major e-billing platforms?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 5">
+        <p>
+          ALB supports all major e-billing platforms and LEDES formats by acting as a proactive
+          filter for your invoices. The system ensures that only 100% compliant data is submitted,
+          which prevents reductions and eliminates write-offs. It integrates directly with your
+          existing billing and accounting platforms to maintain a seamless workflow.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(6)">
+        <span class="faq-icon">{{ activeIndex === 6 ? '—' : '+' }}</span>
+
+        <h3>CAN ALB REDUCE INVOICE REJECTIONS AND WRITE-DOWNS?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 6">
+        <p>
+          ALB reduces invoice rejections and write-downs by using AI to identify billing errors
+          before submission. The system automatically cleanses attorney time entries to ensure they
+          meet 100% of a client's specific billing guidelines. By preventing these initial
+          reductions and e-billing rejections, law firms can significantly improve their revenue
+          realization and cash flow.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 8 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(7)">
+        <span class="faq-icon">{{ activeIndex === 7 ? '—' : '+' }}</span>
+
+        <h3>IS TRAINING PROVIDED TO MY TEAM?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 7">
+        <p>
+          es, ALB provides e-billing training for your team. This service is specifically designed
+          to help firm staff understand and navigate the complexities of e-billing systems and
+          client requirements. Additionally, the platform's AI assists in the training process by
+          learning from your attorneys' inputs and auto-correcting future entries to maintain
+          consistent compliance.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 9 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(8)">
+        <span class="faq-icon">{{ activeIndex === 8 ? '—' : '+' }}</span>
+
+        <h3>HOW SECURE IS ALB?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 8">
+        <p>
+          ALB maintains high security standards to protect sensitive legal and financial data.
+          According to the website documentation, the platform has achieved ISO 27001 certification,
+          which is the international standard for managing information security. Additionally, the
+          system is recognized for its excellence and reliability by industry leaders and verified
+          by services like GoDaddy to ensure a secure user experience.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 10 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(9)">
+        <span class="faq-icon">{{ activeIndex === 9 ? '—' : '+' }}</span>
+
+        <h3>HOW QUICKLY CAN OUR FIRM GET STARTED WITH ALB?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 9">
+        <p>
+          ALB is designed for rapid deployment, allowing your firm to get started quickly. While the
+          specific timeline can vary based on your firm's size and current systems, the platform's
+          ability to integrate directly with your existing billing and accounting software
+          streamlines the onboarding process. Additionally, ALB provides comprehensive training to
+          ensure your team is up and running efficiently.
+        </p>
+      </div>
+    </div>
+
+    <!-- Question 11 -->
+    <div class="faq-item">
+      <div class="faq-question" (click)="toggleFAQ(10)">
+        <span class="faq-icon">{{ activeIndex === 10 ? '—' : '+' }}</span>
+
+        <h3>DO YOU OFFER A FREE DEMO?</h3>
+      </div>
+
+      <div class="faq-answer" *ngIf="activeIndex === 10">
+        <p>
+          Yes, ALB offers a free product demo of its AI Time Entry Cleansing platform. You can
+          request a demo by filling out the form on the website, which allows your firm to see how
+          the system integrates with your current billing software to prevent reductions and improve
+          cash flow.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--footer-->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <div class="subscribe">
+        <input type="email" placeholder="Enter your email" />
+        <button>Subscribe</button>
+      </div>
+
+      <h4>OUR MISSION/VISION</h4>
+      <p style="color: black">
+        Help law firms comply with clients’ billing guidelines, prevent e-billing reductions and
+        increase firms’ revenue realization.
+      </p>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Website Links</h3>
+      <ul>
+        <li>Home</li>
+        <li routerLink="/why-alb">Why ALB?</li>
+        <li routerLink="/contact">Contact</li>
+        <li routerLink="/policy">Privacy Policy</li>
+        <li routerLink="/terms">Terms of Use</li>
+        <li routerLink="/map">Site Map</li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h3>Services</h3>
+      <ul>
+        <li routerLink="/e_billing_services" routerLinkActive="active-link">E-billing Services</li>
+        <li routerLink="/billing_guidelines" routerLinkActive="active-link">Billing Guidelines</li>
+        <li routerLink="/consulting_service" routerLinkActive="active-link">Consulting Service</li>
+        <li routerLink="/iim" routerLinkActive="active-link">Implementation Integration and Migration</li>
+        <li routerLink="/training" routerLinkActive="active-link">E-billing Training</li>
+      </ul>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+
+      <p class="phone">1-877-208-4405</p>
+      <p style="color: black">9 a.m. to 6 p.m. (Eastern) Monday – Friday</p>
+
+      <p class="email">info@accuratelegalbilling.com</p>
+      <p style="color: black">24 / 7</p>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="bottom-bar">
+    <div class="social">
+      <i (click)="goToFacebook()" class="fab fa-facebook-f"></i>
+      <i (click)="goToInstagram()" class="fab fa-instagram"></i>
+      <i (click)="goToLinkedIn()" class="fab fa-linkedin-in"></i>
+      <i (click)="goToThreads()" class="fab fa-x-twitter"></i>
+    </div>
+
+    <p>Copyrights © 2025 All Rights Reserved.</p>
+  </div>
+</footer>

@@ -1,0 +1,265 @@
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 350px;
+
+  background-image: url('../../assets/judge hammer.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Dark overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55); /* slightly darker like your screenshot */
+}
+
+/* Content wrapper */
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+
+  /* 🔥 makes it look more balanced */
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+/* Title */
+.hero-content h1 {
+  font-size: 52px;
+  font-weight: 800; /* 🔥 stronger */
+  letter-spacing: 2px; /* 🔥 cleaner look */
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+/* Breadcrumb */
+.hero-content p {
+  font-size: 14px;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+/* Highlight */
+.hero-content p span {
+  color: #ff4d4d;
+  font-weight: 500;
+}
+
+
+/* ================= TABS ================= */
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.tab-container {
+  position: relative;
+  display: flex;
+  gap: clamp(20px, 5vw, 60px);
+}
+
+.tab {
+  font-size: 16px;
+  cursor: pointer;
+  padding-bottom: 8px;
+  transition: 0.3s;
+  color: #333;
+}
+
+.tab:hover {
+  color: #0fb5c7;
+}
+
+.tab.active {
+  color: #0fb5c7;
+}
+
+/* 🔥 SLIDING INDICATOR */
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  background: #0fb5c7;
+  transition: transform 0.3s ease;
+}
+
+/* positions */
+.tab-indicator.board {
+  transform: translateX(0);
+}
+
+.tab-indicator.advisory {
+  transform: translateX(180px);
+}
+
+.tab-indicator.business_service {
+  transform: translateX(360px);
+}
+
+/* ================= GRID ================= */
+.team {
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* ================= CARD ================= */
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ================= IMAGE ================= */
+.image {
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+}
+
+.image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+.card .image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  filter: none !important; /* 🔥 removes blue tint */
+}
+
+/* ================= CONTENT ================= */
+.content {
+  padding: 15px;
+  text-align: center;
+}
+
+.content h3 {
+  margin-bottom: 5px;
+}
+
+.content p {
+  color: gray;
+}
+
+/* ================= MODAL ================= */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: white;
+  padding: 30px;
+  width: 420px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal-box img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.role {
+  color: #0fb5c7;
+  margin-bottom: 10px;
+}
+
+.modal-box button {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  background: #0fb5c7;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tab-indicator.advisory {
+    transform: translateX(150px);
+  }
+
+  .tab-indicator.business_service {
+    transform: translateX(300px);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tab-indicator.advisory {
+    transform: translateX(130px);
+  }
+
+  .tab-indicator.business_service {
+    transform: translateX(260px);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .tab-container {
+    gap: 30px;
+  }
+
+  .tab-indicator {
+    width: 100px;
+  }
+
+  .tab-indicator.advisory {
+    transform: translateX(110px);
+  }
+
+  .tab-indicator.business_service {
+    transform: translateX(220px);
+  }
+}

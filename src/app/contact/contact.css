@@ -1,0 +1,206 @@
+.contact-page {
+  font-family: Arial, sans-serif;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #1E3A8A, #38BDF8);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  animation: fadeDown 0.8s ease;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+}
+
+.hero p {
+  max-width: 800px;
+  margin: 15px auto 0;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* SECTION */
+.section {
+  padding: 60px 10%;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.section h2::after {
+  content: "";
+  width: 60px;
+  height: 4px;
+  background: #38BDF8;
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  transition: 0.3s ease;
+  animation: fadeUp 0.6s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.card.small {
+  padding: 15px;
+}
+
+/* CONTACT LAYOUT */
+.contact-box {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* INFO */
+.info {
+  flex: 1;
+  min-width: 250px;
+  line-height: 2;
+  font-size: 1.05rem;
+}
+
+.info span {
+  display: inline-block;
+  margin-top: 10px;
+  color: #1E3A8A;
+  font-weight: bold;
+}
+
+/* FORM */
+form {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input, textarea {
+  padding: 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #38BDF8;
+  box-shadow: 0 0 8px rgba(56,189,248,0.4);
+}
+
+textarea {
+  height: 120px;
+  resize: none;
+}
+
+/* BUTTON */
+button {
+  background: #1E3A8A;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #38BDF8;
+  transform: scale(1.05);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* IMAGE INSIDE CARD */
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: 0.4s ease;
+}
+
+/* IMAGE HOVER EFFECT */
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.office-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.office {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  transition: 0.3s;
+}
+
+.office:hover {
+  transform: translateX(8px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.office img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+/* CARD IMPROVEMENT */
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  transition: 0.3s ease;
+  overflow: hidden;
+}
+
+.card h3 {
+  margin-top: 10px;
+  color: #1E3A8A;
+}

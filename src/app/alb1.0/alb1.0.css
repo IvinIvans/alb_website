@@ -1,0 +1,193 @@
+/* GLOBAL FONT */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+}
+/* HERO IMAGE */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 300px;
+
+  background: url('../../assets/judge\ hammer.jpg') center/cover no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* DARK OVERLAY (makes text more readable) */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* TITLE BAR */
+.hero-title-bar {
+  position: relative;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  padding: 15px 0;
+  animation: slideDown 1s ease;
+}
+
+.hero-title-bar h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #0f172a; /* dark blue */
+}
+
+/* ANIMATION */
+@keyframes slideDown {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 🔹 SECTION */
+.alb-section {
+  padding: 80px 0;
+  background: linear-gradient(to bottom, #f8fafc, #e2e8f0);
+}
+
+/* 🔹 HEADER */
+.alb-header {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: fadeDown 1s ease;
+}
+
+.alb-header h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #0f172a;  /* FIXED (you missed semicolon before) */
+  margin-bottom: 10px;
+}
+
+.alb-header p {
+  max-width: 700px;
+  margin: auto;
+  color: #475569;
+}
+
+/* 🔹 GRID */
+.alb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* 🔹 CARD */
+.alb-card {
+  background: #01a2b6;
+  padding: 25px;
+  border-radius: 14px;
+  transition: 0.4s ease;
+  transform: translateY(30px);
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* delay animation */
+.alb-card:nth-child(1) { animation-delay: 0.1s; }
+.alb-card:nth-child(2) { animation-delay: 0.2s; }
+.alb-card:nth-child(3) { animation-delay: 0.3s; }
+.alb-card:nth-child(4) { animation-delay: 0.4s; }
+.alb-card:nth-child(5) { animation-delay: 0.5s; }
+.alb-card:nth-child(6) { animation-delay: 0.6s; }
+.alb-card:nth-child(7) { animation-delay: 0.7s; }
+.alb-card:nth-child(8) { animation-delay: 0.8s; }
+
+/* 🔥 HOVER EFFECT */
+.alb-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  background: #ffffff;
+  border: 1px solid #01a2b6;
+}
+
+/* TEXT */
+.alb-card h3 {
+  margin-bottom: 10px;
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.alb-card p {
+  color: #e0f7fa;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* hover text change */
+.alb-card:hover h3 {
+  color: #0f172a;
+}
+
+.alb-card:hover p {
+  color: #334155;
+}
+
+/* 🔹 ANIMATIONS */
+@keyframes fadeUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* CTA BUTTON SECTION */
+.services-cta {
+  margin-top: 40px;
+}
+
+/* CUSTOM THEME BUTTON */
+.services-cta .btn-primary {
+  background: linear-gradient(135deg, #00bcd4, #0097a7);
+  border: none;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 30px;
+
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);
+}
+
+/* 🔥 HOVER EFFECT */
+.services-cta .btn-primary:hover {
+  background: linear-gradient(white);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 188, 212, 0.5);
+}
+
+/* SPACING FOR BUTTONS */
+.services-cta .btn {
+  margin: 10px;
+}
+

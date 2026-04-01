@@ -1,0 +1,60 @@
+.sitemap-section {
+  padding: 80px 20px;
+  background: #f9fafb;
+}
+
+.sitemap-title {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 50px;
+  color: #111827;
+}
+
+.sitemap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.sitemap-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.sitemap-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+}
+
+.sitemap-card h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #1f2937;
+  border-left: 3px solid #3b82f6;
+  padding-left: 10px;
+}
+
+.sitemap-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sitemap-card ul li {
+  margin-bottom: 10px;
+}
+
+.sitemap-card ul li a {
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.sitemap-card ul li a:hover {
+  color: #3b82f6;
+  padding-left: 5px;
+}

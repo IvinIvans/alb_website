@@ -1,0 +1,507 @@
+/*   header     */
+
+/* 🔹 HERO SECTION */
+.hero {
+  height: 50vh;
+  background: url('../../assets/judge\ hammer.jpg') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Overlay for dark effect */
+.hero .overlay {
+  background: rgba(0, 0, 0, 0.6);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Title */
+.hero h1 {
+  color: white;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  color: white;
+  font-size: 14px;
+}
+
+.breadcrumb .active {
+  color: #ff4d4d;
+}
+
+/* 🔹 MISSION SECTION */
+.mission {
+  background: #0f9ca8; /* teal */
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.mission .container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.mission h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.mission p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+/* 🔹 RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .mission h2 {
+    font-size: 26px;
+  }
+
+  .mission p {
+    font-size: 16px;
+  }
+}
+
+/*--------features cards--------------------*/
+
+/* SECTION */
+.alb-section {
+  padding: 70px 20px;
+  background: #f5f7f8;
+  text-align: center;
+}
+
+/* TITLE */
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin-bottom: 10px;
+}
+
+/* SUBTITLE */
+.subtitle {
+  color: #7a7a7a;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 20px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* CARD */
+.card {
+  background: #f1f3f4;
+  padding: 25px;
+  border-radius: 18px;
+  color: white; /* teal */
+  font-weight: 500;
+  line-height: 1.6;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+
+  /* animation */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* stagger animation */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+.card:nth-child(6) { animation-delay: 0.6s; }
+.card:nth-child(7) { animation-delay: 0.7s; }
+.card:nth-child(8) { animation-delay: 0.8s; }
+
+/* HOVER EFFECT */
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  background: #264653;
+}
+
+/* SPECIAL CARD */
+.highlight-card span {
+  color: #ff4d4d;
+  font-weight: 700;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+
+
+/*-------request pricing----------------*/
+/*---------modal 1 start--------------------------------------------------------------*/
+/* ---------- MODAL CONTAINER ---------- */
+
+#demoModal .modal-content{
+border:none;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 25px 60px rgba(0,0,0,0.25);
+}
+
+
+/* ---------- HEADER ---------- */
+
+#demoModal .modal-header{
+background:linear-gradient(135deg,#008c9e,#00bcd4);
+padding:25px 30px;
+border:none;
+}
+
+#demoModal .modal-title{
+color:white;
+font-size:26px;
+font-weight:700;
+letter-spacing:0.5px;
+}
+
+#demoModal .btn-close{
+filter:invert(1);
+opacity:0.9;
+}
+
+
+/* ---------- BODY ---------- */
+
+#demoModal .modal-body{
+background:#f4fbfc;
+padding:35px;
+}
+
+
+/* ---------- LABELS ---------- */
+
+#demoModal .form-label{
+font-weight:600;
+font-size:14px;
+color:#333;
+margin-bottom:6px;
+}
+
+
+/* ---------- INPUTS ---------- */
+
+#demoModal .form-control,
+#demoModal .form-select{
+border-radius:10px;
+border:1px solid #dce6ea;
+padding:11px 12px;
+font-size:14px;
+background:white;
+transition:all 0.25s ease;
+}
+
+
+/* hover effect */
+
+#demoModal .form-control:hover,
+#demoModal .form-select:hover{
+border-color:#00bcd4;
+}
+
+
+/* focus glow */
+
+#demoModal .form-control:focus,
+#demoModal .form-select:focus{
+border-color:#00bcd4;
+box-shadow:0 0 0 0.2rem rgba(0,188,212,0.2);
+}
+
+
+/* ---------- SPACING ---------- */
+
+#demoModal .mb-3{
+margin-bottom:22px;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+#demoModal .modal-footer{
+background:#f4fbfc;
+border:none;
+display:flex;
+justify-content:center;
+padding:30px;
+}
+
+
+/* ---------- SCHEDULE BUTTON ---------- */
+
+.schedule-btn{
+background:linear-gradient(135deg,#00bcd4,#0097a7);
+color:white;
+border:none;
+border-radius:30px;
+padding:12px 45px;
+font-size:16px;
+font-weight:600;
+letter-spacing:0.5px;
+transition:all 0.3s ease;
+}
+
+
+/* hover animation */
+
+.schedule-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(0,188,212,0.4);
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width:768px){
+
+#demoModal .modal-body{
+padding:25px;
+}
+
+#demoModal .modal-footer{
+padding:20px;
+}
+
+.schedule-btn{
+width:100%;
+}
+
+}
+
+/* ========================================================= */
+/* REQUEST PRICING MODAL STYLING */
+/* ========================================================= */
+
+.pricing-modal{
+background:white;
+padding:20px 30px;
+border-radius:10px;
+}
+
+/* Modal Title */
+.pricing-modal .modal-title{
+font-size:40px;
+font-weight:800;
+letter-spacing:1px;
+text-align:center;
+width:100%;
+}
+
+/* Info text under title */
+.pricing-modal p{
+text-align:center;
+font-size:15px;
+color:#333;
+margin-bottom:8px;
+}
+
+/* Underline style inputs */
+.form-line{
+border:none;
+border-bottom:1px solid #00bcd4;
+border-radius:0;
+background:transparent;
+padding-left:0;
+}
+
+/* Remove Bootstrap focus glow */
+.form-line:focus{
+box-shadow:none;
+border-bottom:2px solid #01a2b6;
+background:transparent;
+}
+
+/* Dropdown style */
+.pricing-modal select{
+background:transparent;
+border:none;
+border-bottom:1px solid #00bcd4;
+border-radius:0;
+}
+
+/* Checkbox area */
+.pricing-modal .form-check{
+margin-top:20px;
+text-align:center;
+}
+
+/* Submit button */
+.submit-btn{
+background:linear-gradient(135deg,#00bcd4,#0097a7);
+color:white;
+border:none;
+border-radius:30px;
+padding:12px 45px;
+font-size:16px;
+font-weight:600;
+letter-spacing:0.5px;
+transition:all 0.3s ease;
+}
+
+/* Hover animation */
+.submit-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(0,188,212,0.4);
+}
+
+/* Disabled button */
+.submit-btn:disabled{
+background:#9ca3af;
+cursor:not-allowed;
+}
+
+/* Required fields text */
+.pricing-modal .text-danger{
+text-align:center;
+font-size:12px;
+margin-top:10px;
+}
+
+#pricingModal > div > div > div.modal-body > form > div.form-check.text-center.mt-3 > input{
+    border: solid grey;
+}
+
+/* Responsive adjustments */
+@media (max-width:768px){
+
+.pricing-modal .modal-title{
+font-size:28px;
+}
+
+.pricing-modal{
+padding:20px;
+}
+
+}
+
+
+/* ========================= */
+/* MODAL FORM STYLING */
+/* ========================= */
+
+.modal-content{
+  border-radius:10px;
+}
+
+.modal-header{
+  border-bottom:1px solid #e5e7eb;
+}
+
+.modal-title{
+  font-weight:700;
+  color:#1e293b;
+}
+
+.modal-body{
+  padding:30px;
+}
+
+.modal-body label{
+  font-weight:600;
+  color:#334155;
+}
+
+.modal-body .form-control,
+.modal-body .form-select{
+  border-radius:6px;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus{
+  border-color:#01a2b6;
+  box-shadow:0 0 0 0.15rem rgba(1,162,182,0.25);
+}
+
+/* Submit button */
+
+.submit-btn{
+  background:#01a2b6;
+  color:white;
+  padding:10px 30px;
+  font-weight:600;
+  border:none;
+  border-radius:6px;
+}
+
+.submit-btn:hover{
+  background:#018c9f;
+}
+
+.text-danger{
+font-size:13px;
+margin-top:4px;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched{
+border:1px solid red;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+input.ng-valid.ng-touched,
+select.ng-valid.ng-touched {
+  border-color: #198754;
+}
+
+#demoModal > div > div > div > form > div.text-center.mt-3 > button{
+    background-color: #00bcd4;
+    border-color: black;
+}

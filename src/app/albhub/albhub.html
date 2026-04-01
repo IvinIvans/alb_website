@@ -1,0 +1,1132 @@
+<header class="navbar">
+  <div class="topbar container-fluid">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap">
+      <!-- LOGO -->
+      <div class="topbar-logo">
+        <a href="https://www.accuratelegalbilling.com">
+          <img src="../../assets/alb-logo.svg" alt="ALB Logo" />
+        </a>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="d-flex align-items-center gap-4 topbar-contact">
+        <div class="d-flex align-items-center gap-2">
+          <img src="../../assets/telephone.svg" class="icon" />
+          <span>1-877-208-4405</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <img src="../../assets/envelope.svg" class="icon" />
+          <span>info@accuratelegalbilling.com</span>
+        </div>
+      </div>
+
+      <!------------------ MODAL 1 START ---------------------------->
+      <div
+        class="modal fade"
+        id="demoModal"
+        tabindex="-1"
+        aria-labelledby="demoModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <!-- Header -->
+            <div class="modal-header">
+              <h2 class="modal-title" id="demoModalLabel">Schedule Demo</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+              <form #demoForm="ngForm" (ngSubmit)="scheduleDemo(demoForm)">
+                <div class="row mb-3">
+                  <!-- First Name -->
+                  <div class="col">
+                    <label class="form-label">First Name*</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="firstName"
+                      [(ngModel)]="demoFormData.firstName"
+                      #firstName="ngModel"
+                      required
+                      [ngClass]="{ 'is-invalid': formSubmitAttempt && firstName.invalid }"
+                    />
+                    <div
+                      class="text-danger"
+                      *ngIf="firstName.invalid && (firstName.touched || formSubmitAttempt)"
+                    >
+                      First name is required
+                    </div>
+                  </div>
+
+                  <!-- Last Name -->
+                  <div class="col">
+                    <label class="form-label">Last Name*</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="lastName"
+                      [(ngModel)]="demoFormData.lastName"
+                      #lastName="ngModel"
+                      required
+                      [ngClass]="{ 'is-invalid': formSubmitAttempt && lastName.invalid }"
+                    />
+                    <div
+                      class="text-danger"
+                      *ngIf="lastName.invalid && (lastName.touched || formSubmitAttempt)"
+                    >
+                      Last name is required
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                  <label class="form-label">Email Address*</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    [(ngModel)]="demoFormData.email"
+                    #email="ngModel"
+                    required
+                    pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                    [ngClass]="{ 'is-invalid': formSubmitAttempt && email.invalid }"
+                  />
+                  <div
+                    class="text-danger"
+                    *ngIf="email.invalid && (email.touched || formSubmitAttempt)"
+                  >
+                    <div *ngIf="email.errors?.['required']">Email is required</div>
+                    <div *ngIf="email.errors?.['pattern']">Enter a valid email</div>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="mb-3">
+                  <label class="form-label">Phone*</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    name="phone"
+                    [(ngModel)]="demoFormData.phone"
+                    #phone="ngModel"
+                    required
+                    pattern="^[0-9]{10}$"
+                    (keypress)="allowNumbersOnly($event)"
+                    [ngClass]="{ 'is-invalid': formSubmitAttempt && phone.invalid }"
+                  />
+                  <div
+                    class="text-danger"
+                    *ngIf="phone.invalid && (phone.touched || formSubmitAttempt)"
+                  >
+                    <div *ngIf="phone.errors?.['required']">Phone number required</div>
+                    <div *ngIf="phone.errors?.['pattern']">Enter valid phone</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Company Name*</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="company"
+                    [(ngModel)]="demoFormData.company"
+                    #company="ngModel"
+                    required
+                    [ngClass]="{ 'is-invalid': formSubmitAttempt && company.invalid }"
+                  />
+                  <div class="text-danger" *ngIf="company.invalid && formSubmitAttempt">
+                    Company name is required
+                  </div>
+                </div>
+
+                <!-- Hear About -->
+                <!-- Hear About (Select) -->
+                <div class="mb-3">
+                  <label class="form-label">How did you hear about ALB*</label>
+                  <select
+                    class="form-select"
+                    name="hearAbout"
+                    [(ngModel)]="demoFormData.hearAbout"
+                    #hearAbout="ngModel"
+                    required
+                    [ngClass]="{ 'is-invalid': formSubmitAttempt && hearAbout.invalid }"
+                  >
+                    <option value="">--Select--</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Sales/Conference">Sales / Conference</option>
+                    <option value="Web Search">Web Search</option>
+                    <option value="Social Media">Social Media</option>
+                    <option value="ALB Email">ALB Email</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="text-danger" *ngIf="hearAbout.invalid && formSubmitAttempt">
+                    Please select an option
+                  </div>
+                </div>
+
+                <!-- Date + Time Row -->
+                <div class="row mb-3">
+                  <!-- Demo Date -->
+                  <div class="col">
+                    <label class="form-label">Demo Date*</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      name="demoDate"
+                      [(ngModel)]="demoFormData.demoDate"
+                      #demoDate="ngModel"
+                      required
+                      [ngClass]="{ 'is-invalid': formSubmitAttempt && demoDate.invalid }"
+                    />
+                    <div class="text-danger" *ngIf="demoDate.invalid && formSubmitAttempt">
+                      Please select a date
+                    </div>
+                  </div>
+
+                  <!-- Demo Time -->
+                  <div class="col">
+                    <label class="form-label">Demo Time*</label>
+                    <input
+                      type="time"
+                      class="form-control"
+                      name="demoTime"
+                      [(ngModel)]="demoFormData.demoTime"
+                      #demoTime="ngModel"
+                      required
+                      [ngClass]="{ 'is-invalid': formSubmitAttempt && demoTime.invalid }"
+                    />
+                    <div class="text-danger" *ngIf="demoTime.invalid && formSubmitAttempt">
+                      Please select a time
+                    </div>
+                  </div>
+                </div>
+
+                <!-- General Error + Submit Button -->
+                <div class="text-center mt-3">
+                  <div class="text-danger mb-2" *ngIf="formSubmitAttempt && demoForm.invalid">
+                    Please fill in all required fields before scheduling!
+                  </div>
+                  <button type="submit" class="btn btn-primary schedule-btn">Schedule</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!------------------ MODAL 1 END ---------------------------->
+
+      <!------------------ MODAL 2 START (REPLACEMENT) ---------------------------->
+      <div class="modal fade" id="pricingModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+          <div class="modal-content pricing-modal">
+            <!-- Header -->
+            <div class="modal-header border-0">
+              <h2 class="modal-title w-100 text-center">REQUEST PRICING</h2>
+              <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+              <p class="text-center">
+                Fill out the form below and we will email you our pricing options within 24 hours.
+              </p>
+              <p class="text-center small">
+                “# Attorneys” refers only to the number of timekeepers who e-bill at your firm.
+              </p>
+
+              <form #pricingForm="ngForm" (ngSubmit)="requestPricing(pricingForm)" novalidate>
+                <!-- Row 1 -->
+                <div class="row mt-4">
+                  <div class="col-md-6 mb-4">
+                    <label>First Name*</label>
+                    <input
+                      class="form-control form-line"
+                      name="firstName"
+                      [(ngModel)]="pricingFormData.firstName"
+                      #firstName="ngModel"
+                      required
+                    />
+                    <div class="text-danger small" *ngIf="firstName.invalid && firstName.touched">
+                      First Name is required
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label>Last Name*</label>
+                    <input
+                      class="form-control form-line"
+                      name="lastName"
+                      [(ngModel)]="pricingFormData.lastName"
+                      #lastName="ngModel"
+                      required
+                    />
+                    <div class="text-danger small" *ngIf="lastName.invalid && lastName.touched">
+                      Last Name is required
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label>Email Address*</label>
+                    <input
+                      type="email"
+                      class="form-control form-line"
+                      name="email"
+                      [(ngModel)]="pricingFormData.email"
+                      #email="ngModel"
+                      required
+                      pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$"
+                    />
+                    <div class="text-danger small" *ngIf="email.invalid && email.touched">
+                      <div *ngIf="email.errors?.['required']">Email is required</div>
+                      <div *ngIf="email.errors?.['pattern']">Enter a valid .com email</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label>Phone*</label>
+                    <input
+                      type="tel"
+                      class="form-control form-line"
+                      name="phone"
+                      [(ngModel)]="pricingFormData.phone"
+                      #phone="ngModel"
+                      required
+                      pattern="^[0-9]{10}$"
+                      (keypress)="allowNumbersOnly($event)"
+                    />
+                    <div class="text-danger small" *ngIf="phone.invalid && phone.touched">
+                      <div *ngIf="phone.errors?.['required']">Phone is required</div>
+                      <div *ngIf="phone.errors?.['pattern']">Enter a valid 10-digit number</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label>Company Name*</label>
+                    <input
+                      class="form-control form-line"
+                      name="company"
+                      [(ngModel)]="pricingFormData.company"
+                      #company="ngModel"
+                      required
+                    />
+                    <div class="text-danger small" *ngIf="company.invalid && company.touched">
+                      Company Name is required
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label>How did you hear about ALB?*</label>
+                    <select
+                      class="form-select form-line"
+                      name="hearAbout"
+                      [(ngModel)]="pricingFormData.hearAbout"
+                      #hearAbout="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>Referral</option>
+                      <option>Sales / Conference</option>
+                      <option>Web Search</option>
+                      <option>Social Media</option>
+                      <option>ALB Email</option>
+                      <option>Other</option>
+                    </select>
+                    <div class="text-danger small" *ngIf="hearAbout.invalid && hearAbout.touched">
+                      Please select an option
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label>Average E-billing Reduction*</label>
+                    <select
+                      class="form-select form-line"
+                      name="billingReduction"
+                      [(ngModel)]="pricingFormData.billingReduction"
+                      #billingReduction="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>0-5%</option>
+                      <option>5-10%</option>
+                      <option>10-20%</option>
+                      <option>20%+</option>
+                    </select>
+                    <div
+                      class="text-danger small"
+                      *ngIf="billingReduction.invalid && billingReduction.touched"
+                    >
+                      Please select a billing reduction
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label># of Attorneys*</label>
+                    <select
+                      class="form-select form-line"
+                      name="attorneys"
+                      [(ngModel)]="pricingFormData.attorneys"
+                      #attorneys="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>1-10</option>
+                      <option>11-50</option>
+                      <option>51-100</option>
+                      <option>100+</option>
+                    </select>
+                    <div class="text-danger small" *ngIf="attorneys.invalid && attorneys.touched">
+                      Please select number of attorneys
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label>Current Time/Billing System*</label>
+                    <select
+                      class="form-select form-line"
+                      name="billingSystem"
+                      [(ngModel)]="pricingFormData.billingSystem"
+                      #billingSystem="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>Elite</option>
+                      <option>Aderant</option>
+                      <option>Clio</option>
+                      <option>Other</option>
+                    </select>
+                    <div
+                      class="text-danger small"
+                      *ngIf="billingSystem.invalid && billingSystem.touched"
+                    >
+                      Please select billing system
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-4">
+                    <label># of client Billing Guidelines*</label>
+                    <select
+                      class="form-select form-line"
+                      name="clientGuidelines"
+                      [(ngModel)]="pricingFormData.clientGuidelines"
+                      #clientGuidelines="ngModel"
+                      required
+                    >
+                      <option value="">--Select--</option>
+                      <option>1-10</option>
+                      <option>10-50</option>
+                      <option>50-100</option>
+                      <option>100+</option>
+                    </select>
+                    <div
+                      class="text-danger small"
+                      *ngIf="clientGuidelines.invalid && clientGuidelines.touched"
+                    >
+                      Please select client guidelines
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Terms -->
+                <div class="form-check text-center mt-3">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="terms"
+                    [(ngModel)]="pricingFormData.terms"
+                    #terms="ngModel"
+                    [required]="true"
+                  />
+                  <label class="form-check-label">
+                    I agree to the terms and conditions as set out by the user agreement.
+                  </label>
+                  <div class="text-danger small" *ngIf="terms.invalid && (terms.touched || pricingForm.submitted)">
+                    You must agree to terms
+                  </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="text-center mt-4">
+                  <button type="submit" class="btn submit-btn">SUBMIT REQUEST</button>
+                </div>
+
+                <p class="text-center text-danger mt-2 small">Fields marked * are mandatory</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!------------------ MODAL 2 END (REPLACEMENT) ---------------------------->
+
+      <!-- BUTTONS -->
+
+      <div class="d-flex gap-3 topbar-buttons">
+        <button class="btn btn-primary" (click)="openDemoModal()">Schedule a Demo</button>
+
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#pricingModal">
+          Request Pricing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="menu">
+    <ul>
+      <li><a routerLink="./law-firm-roi">Law Firm ROI</a></li>
+
+      <li class="dropdown">
+        <div class="drop-header">
+          About US <img class="arrow-down" src="../../assets/caret-down-fill.svg" />
+        </div>
+        <ul class="dropdown-content">
+        <li><a routerLink="./why-alb">Why ALB</a></li>
+        <li><a routerLink="./leadership">Leadership</a></li>
+        </ul>
+      </li>
+
+      <li><a routerLink="./partners">Partners</a></li>
+
+      <li class="dropdown">
+        <div class="drop-header">
+          Services <img class="arrow-down" src="../../assets/caret-down-fill.svg" />
+        </div>
+        <ul class="dropdown-content">
+          <li>
+            <a routerLink="/e_billing_services">E-BILLING SERVICES</a>
+          </li>
+          <li>
+            <a routerLink="/billing_guidelines">BILLING GUIDELINES</a>
+          </li>
+          <li>
+            <a routerLink="/consulting_service">CONSULTING SERVICE</a>
+          </li>
+          <li>
+            <a routerLink="/iim">IMPLEMENTATION, INTEGRATION & MIGRATION</a>
+          </li>
+          <li>
+            <a routerLink="/training">E-BILLING TRAINING</a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <div class="drop-header">
+          Products <img class="arrow-down" src="../../assets/caret-down-fill.svg" />
+        </div>
+        <ul class="dropdown-content">
+          <li>
+            <a routerLink="/alb1.0">ALB 1.0 AUTOMATED BILL REVEIW</a>
+          </li>
+          <li>
+            <a routerLink="/alb2.0">ALB 2.0 TIME ENTRY CLEANSING</a
+            >
+          </li>
+          <li><a routerLink="albhub">ALB HUB</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <div class="drop-header">
+          Resources <img class="arrow-down" src="../../assets/caret-down-fill.svg" />
+        </div>
+        <ul class="dropdown-content">
+          <li><a href="https://www.accuratelegalbilling.com/blog">BLOG</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/articles">ARTICLES</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/news">NEWS</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/whitepaper">WHITE PAPERS</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/e-flyers">E-FLYERS</a></li>
+          <li><a href="https://www.accuratelegalbilling.com/podcast">PODCAST</a></li>
+        </ul>
+      </li>
+
+      <li><a routerLink="/careers">Careers</a></li>
+      <li><a routerLink="/contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero-banner">
+  <div class="hero-title-bar">
+    <h1>One Platform for Uploading Invoices to Multiple E-Billing Portals</h1>
+  </div>
+</section>
+
+<section class="alb-hub-section">
+
+  <!-- 🔹 TOP CONTENT -->
+  <div class="alb-hub-header">
+    <h1>ALB Hub</h1>
+    <p class="tagline">
+      The World’s Leading AI-Powered OCG-Compliant Invoice Submission Solution for Law Firms.
+    </p>
+
+    <p class="description">
+      ALBHub connects and facilitates the uploading of invoices from law firms' billing systems 
+      to multiple e-billing portals. It streamlines submissions, improves compliance, and speeds up payments.
+    </p>
+  </div>
+
+  <!-- 🔹 FEATURES -->
+  <div class="alb-features">
+    <!-- 🔹 IMAGE -->
+  <div class="feature-image">
+    <img src="../../assets/albhub.png" alt="OCG Compliance">
+  </div>
+
+  <!-- 🔹 TEXT -->
+  <h2>ALBHub OCG Compliance Check</h2>
+  <p>
+    AI-powered compliance ensures faster acceptance and improved billing efficiency by integrating 
+    with multiple legal spend platforms.
+  </p>
+  </div>
+
+  <!-- 🔹 FORM -->
+  <div class="alb-form-container">
+    <h2>Contact Us</h2>
+
+    <form class="alb-form">
+
+      <div class="form-row">
+        <input type="text" placeholder="First Name*" required>
+        <input type="text" placeholder="Last Name*" required>
+      </div>
+
+      <div class="form-row">
+        <input type="email" placeholder="Email Address*" required>
+        <input type="tel" placeholder="Phone*" required>
+      </div>
+
+      <div class="form-row">
+        <input type="text" placeholder="Firm Name*" required>
+        <input type="number" placeholder="Number of Billing Staff*" required>
+      </div>
+
+      <div class="form-row">
+        <input type="text" placeholder="Invoices per Month*" required>
+        <input type="text" placeholder="Current Billing System*" required>
+      </div>
+
+      <div class="form-row">
+        <input type="date" required>
+        <select required>
+          <option value="">--Select Call Request Time--</option>
+          <option>Morning</option>
+          <option>Afternoon</option>
+          <option>Evening</option>
+        </select>
+      </div>
+
+      <textarea placeholder="Message*" rows="4"></textarea>
+
+      <div class="checkbox">
+        <input type="checkbox" required>
+        <label>
+          I agree to receive communications and allow processing of my data.
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        SCHEDULE A 15 MINUTES CALL
+      </button>
+
+      <p class="note">* Fields marked are mandatory</p>
+
+    </form>
+  </div>
+
+</section>
+
+<!------ MODAL 1: SCHEDULE DEMO ------------------------>
+
+<div
+  class="modal fade"
+  id="demoModal"
+  tabindex="-1"
+  aria-labelledby="demoModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <!-- Header -->
+      <div class="modal-header">
+        <h2 class="modal-title" id="demoModalLabel">Schedule Demo</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <form #demoForm="ngForm" (ngSubmit)="scheduleDemo(demoForm)">
+          <div class="row mb-3">
+            <!-- First Name -->
+            <div class="col">
+              <label class="form-label">First Name*</label>
+              <input
+                type="text"
+                class="form-control"
+                name="firstName"
+                [(ngModel)]="demoFormData.firstName"
+                #firstName="ngModel"
+                required
+                [ngClass]="{ 'is-invalid': formSubmitAttempt && firstName.invalid }"
+              />
+              <div
+                class="text-danger"
+                *ngIf="firstName.invalid && (firstName.touched || formSubmitAttempt)"
+              >
+                First name is required
+              </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="col">
+              <label class="form-label">Last Name*</label>
+              <input
+                type="text"
+                class="form-control"
+                name="lastName"
+                [(ngModel)]="demoFormData.lastName"
+                #lastName="ngModel"
+                required
+                [ngClass]="{ 'is-invalid': formSubmitAttempt && lastName.invalid }"
+              />
+              <div
+                class="text-danger"
+                *ngIf="lastName.invalid && (lastName.touched || formSubmitAttempt)"
+              >
+                Last name is required
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email Address*</label>
+            <input
+              type="email"
+              class="form-control"
+              name="email"
+              [(ngModel)]="demoFormData.email"
+              #email="ngModel"
+              required
+              pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+              [ngClass]="{ 'is-invalid': formSubmitAttempt && email.invalid }"
+            />
+            <div class="text-danger" *ngIf="email.invalid && (email.touched || formSubmitAttempt)">
+              <div *ngIf="email.errors?.['required']">Email is required</div>
+              <div *ngIf="email.errors?.['pattern']">Enter a valid email</div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-3">
+            <label class="form-label">Phone*</label>
+            <input
+              type="tel"
+              class="form-control"
+              name="phone"
+              [(ngModel)]="demoFormData.phone"
+              #phone="ngModel"
+              required
+              pattern="^[0-9]{10}$"
+              (keypress)="allowNumbersOnly($event)"
+              [ngClass]="{ 'is-invalid': formSubmitAttempt && phone.invalid }"
+            />
+            <div class="text-danger" *ngIf="phone.invalid && (phone.touched || formSubmitAttempt)">
+              <div *ngIf="phone.errors?.['required']">Phone number required</div>
+              <div *ngIf="phone.errors?.['pattern']">Enter valid phone</div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Company Name*</label>
+            <input
+              type="text"
+              class="form-control"
+              name="company"
+              [(ngModel)]="demoFormData.company"
+              #company="ngModel"
+              required
+              [ngClass]="{ 'is-invalid': formSubmitAttempt && company.invalid }"
+            />
+            <div class="text-danger" *ngIf="company.invalid && formSubmitAttempt">
+              Company name is required
+            </div>
+          </div>
+
+          <!-- Hear About -->
+          <!-- Hear About (Select) -->
+          <div class="mb-3">
+            <label class="form-label">How did you hear about ALB*</label>
+            <select
+              class="form-select"
+              name="hearAbout"
+              [(ngModel)]="demoFormData.hearAbout"
+              #hearAbout="ngModel"
+              required
+              [ngClass]="{ 'is-invalid': formSubmitAttempt && hearAbout.invalid }"
+            >
+              <option value="">--Select--</option>
+              <option value="Referral">Referral</option>
+              <option value="Sales/Conference">Sales / Conference</option>
+              <option value="Web Search">Web Search</option>
+              <option value="Social Media">Social Media</option>
+              <option value="ALB Email">ALB Email</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="text-danger" *ngIf="hearAbout.invalid && formSubmitAttempt">
+              Please select an option
+            </div>
+          </div>
+
+          <!-- Date + Time Row -->
+          <div class="row mb-3">
+            <!-- Demo Date -->
+            <div class="col">
+              <label class="form-label">Demo Date*</label>
+              <input
+                type="date"
+                class="form-control"
+                name="demoDate"
+                [(ngModel)]="demoFormData.demoDate"
+                #demoDate="ngModel"
+                required
+                [ngClass]="{ 'is-invalid': formSubmitAttempt && demoDate.invalid }"
+              />
+              <div class="text-danger" *ngIf="demoDate.invalid && formSubmitAttempt">
+                Please select a date
+              </div>
+            </div>
+
+            <!-- Demo Time -->
+            <div class="col">
+              <label class="form-label">Demo Time*</label>
+              <input
+                type="time"
+                class="form-control"
+                name="demoTime"
+                [(ngModel)]="demoFormData.demoTime"
+                #demoTime="ngModel"
+                required
+                [ngClass]="{ 'is-invalid': formSubmitAttempt && demoTime.invalid }"
+              />
+              <div class="text-danger" *ngIf="demoTime.invalid && formSubmitAttempt">
+                Please select a time
+              </div>
+            </div>
+          </div>
+
+          <!-- General Error + Submit Button -->
+          <div class="text-center mt-3">
+            <div class="text-danger mb-2" *ngIf="formSubmitAttempt && demoForm.invalid">
+              Please fill in all required fields before scheduling!
+            </div>
+            <button type="submit" class="btn btn-primary schedule-btn">Schedule</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!------ MODAL 1 END ------------------------>
+<!------ MODAL 2: REQUEST PRICING ------------------------>
+
+<div id="pricingModal" tabindex="-1" class="modal fade">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content pricing-modal">
+      <!-- Header -->
+      <div class="modal-header border-0">
+        <h2 class="modal-title">REQUEST PRICING</h2>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body" style="text-align: left;">
+        <form #pricingForm="ngForm" (ngSubmit)="requestPricing(pricingForm)" novalidate>
+          <div class="row mt-4">
+            <div class="col-md-6 mb-4">
+              <label>First Name*</label>
+              <input
+                type="text"
+                name="firstName"
+                [(ngModel)]="pricingFormData.firstName"
+                required
+                class="form-control"
+              />
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <label>Last Name*</label>
+              <input
+                type="text"
+                name="lastName"
+                [(ngModel)]="pricingFormData.lastName"
+                required
+                class="form-control"
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <label>Email*</label>
+              <input
+                type="email"
+                name="email"
+                [(ngModel)]="pricingFormData.email"
+                required
+                class="form-control"
+              />
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <label>Phone*</label>
+              <input
+                type="tel"
+                name="phone"
+                [(ngModel)]="pricingFormData.phone"
+                required
+                pattern="^[0-9]{10}$"
+                class="form-control"
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <label>Company*</label>
+              <input
+                type="text"
+                name="company"
+                [(ngModel)]="pricingFormData.company"
+                required
+                class="form-control"
+              />
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <label>How did you hear about ALB*</label>
+              <select
+                name="hearAbout"
+                [(ngModel)]="pricingFormData.hearAbout"
+                required
+                class="form-select"
+              >
+                <option value="">--Select--</option>
+                <option>Referral</option>
+                <option>Sales / Conference</option>
+                <option>Web Search</option>
+                <option>Social Media</option>
+                <option>ALB Email</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label>Average E-billing Reduction*</label>
+                <select
+                  class="form-select form-line"
+                  name="billingReduction"
+                  [(ngModel)]="pricingFormData.billingReduction"
+                  #billingReduction="ngModel"
+                  required
+                >
+                  <option value="">--Select--</option>
+                  <option>0-5%</option>
+                  <option>5-10%</option>
+                  <option>10-20%</option>
+                  <option>20%+</option>
+                </select>
+                <div
+                  class="text-danger small"
+                  *ngIf="billingReduction.invalid && billingReduction.touched"
+                >
+                  Please select a billing reduction
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <label># of Attorneys*</label>
+                <select
+                  class="form-select form-line"
+                  name="attorneys"
+                  [(ngModel)]="pricingFormData.attorneys"
+                  #attorneys="ngModel"
+                  required
+                >
+                  <option value="">--Select--</option>
+                  <option>1-10</option>
+                  <option>11-50</option>
+                  <option>51-100</option>
+                  <option>100+</option>
+                </select>
+                <div class="text-danger small" *ngIf="attorneys.invalid && attorneys.touched">
+                  Please select number of attorneys
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label>Current Time/Billing System*</label>
+                <select
+                  class="form-select form-line"
+                  name="billingSystem"
+                  [(ngModel)]="pricingFormData.billingSystem"
+                  #billingSystem="ngModel"
+                  required
+                >
+                  <option value="">--Select--</option>
+                  <option>Elite</option>
+                  <option>Aderant</option>
+                  <option>Clio</option>
+                  <option>Other</option>
+                </select>
+                <div
+                  class="text-danger small"
+                  *ngIf="billingSystem.invalid && billingSystem.touched"
+                >
+                  Please select billing system
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-4">
+                <label># of client Billing Guidelines*</label>
+                <select
+                  class="form-select form-line"
+                  name="clientGuidelines"
+                  [(ngModel)]="pricingFormData.clientGuidelines"
+                  #clientGuidelines="ngModel"
+                  required
+                >
+                  <option value="">--Select--</option>
+                  <option>1-10</option>
+                  <option>10-50</option>
+                  <option>50-100</option>
+                  <option>100+</option>
+                </select>
+                <div
+                  class="text-danger small"
+                  *ngIf="clientGuidelines.invalid && clientGuidelines.touched"
+                >
+                  Please select client guidelines
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check text-center mt-3">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                name="terms"
+                [(ngModel)]="pricingFormData.terms"
+                #terms="ngModel"
+                [required]="true"
+              />
+              <label class="form-check-label">
+                I agree to the terms and conditions as set out by the user agreement.
+              </label>
+              <div
+                class="text-danger small"
+                *ngIf="terms.invalid && (terms.touched || pricingForm.submitted)"
+              >
+                You must agree to terms
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn submit-btn">SUBMIT REQUEST</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!------ MODAL 2 END ------------------------>
+
+<!--footer-->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <div class="subscribe">
+        <input type="email" placeholder="Enter your email" />
+        <button>Subscribe</button>
+      </div>
+
+      <h4>OUR MISSION/VISION</h4>
+      <p style="color: black">
+        Help law firms comply with clients’ billing guidelines, prevent e-billing reductions and
+        increase firms’ revenue realization.
+      </p>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Website Links</h3>
+      <ul>
+        <li routerLink="/alb-web" routerLinkActive="active-link">Home</li>
+        <li routerLink="/why-alb" routerLinkActive="active-link">Why ALB?</li>
+        <li (click)="goToContact()">Contact</li>
+        <li (click)="goToPrivacyPolicy()">Privacy Policy</li>
+        <li (click)="goToTermsOfUse()">Terms of Use</li>
+        <li (click)="goToSiteMap()">Site Map</li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h3>Services</h3>
+      <ul>
+        <li routerLink="/e_billing_services" routerLinkActive="active-link">E-billing Services</li>
+        <li routerLink="/billing_guidelines" routerLinkActive="active-link">Billing Guidelines</li>
+        <li routerLink="/billing_guidelines" routerLinkActive="active-link">Consulting Service</li>
+        <li routerLink="/iim" routerLinkActive="active-link">Implementation Integration and Migration</li>
+        <li routerLink="/training" routerLinkActive="active-link">E-billing Training</li>
+      </ul>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+
+      <p class="phone">1-877-208-4405</p>
+      <p style="color: black">9 a.m. to 6 p.m. (Eastern) Monday – Friday</p>
+
+      <p class="email">info@accuratelegalbilling.com</p>
+      <p style="color: black">24 / 7</p>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="bottom-bar">
+    <div class="social">
+      <i (click)="goToFacebook()" class="fab fa-facebook-f"></i>
+      <i (click)="goToInstagram()" class="fab fa-instagram"></i>
+      <i (click)="goToLinkedIn()" class="fab fa-linkedin-in"></i>
+      <i (click)="goToThreads()" class="fab fa-x-twitter"></i>
+    </div>
+
+    <p>Copyrights © 2025 All Rights Reserved.</p>
+  </div>
+</footer>

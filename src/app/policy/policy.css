@@ -1,0 +1,69 @@
+.privacy-modern {
+  padding: 60px 0;
+  background: linear-gradient(to right, #f8fafc, #eef2f7);
+}
+
+.privacy-header h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.privacy-header p {
+  color: #666;
+  margin-bottom: 40px;
+}
+
+/* GRID */
+.privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* CARDS */
+.privacy-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.privacy-card:hover {
+  transform: translateY(-5px);
+}
+
+.privacy-card h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #0d6efd;
+}
+
+.privacy-card p {
+  color: #444;
+  line-height: 1.6;
+}
+
+.privacy-card ul {
+  padding-left: 20px;
+}
+
+.privacy-card li {
+  margin-bottom: 6px;
+}
+
+/* FULL WIDTH CARD */
+.full-width {
+  grid-column: span 2;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .privacy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: span 1;
+  }
+}

@@ -1,0 +1,79 @@
+.terms-hero-v2 {
+  text-align: center;
+  padding: 80px 20px;
+  background: #0f172a;
+  color: white;
+}
+
+.terms-hero-v2 h1 {
+  font-size: 40px;
+}
+
+.terms-hero-v2 p {
+  color: #cbd5e1;
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  margin: 60px auto;
+  max-width: 900px;
+  padding-left: 20px;
+}
+
+/* vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 30px;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #e2e8f0;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* circle */
+.circle {
+  min-width: 60px;
+  height: 60px;
+  background: #2563eb;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  position: relative;
+  z-index: 2;
+}
+
+/* content */
+.timeline-item .content {
+  background: #ffffff;
+  margin-left: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.timeline-item h3 {
+  margin-bottom: 8px;
+}
+
+.timeline-item p {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* hover effect */
+.timeline-item:hover .content {
+  transform: translateX(5px);
+  transition: 0.3s;
+}

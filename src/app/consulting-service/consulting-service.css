@@ -1,0 +1,276 @@
+/* ===== ROOT COLORS (CHANGE THESE) ===== */
+:root {
+  --primary: #01a2b6;
+  --secondary: #0fb5c7;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --text: #334155;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 400px;
+  background: url("../../assets/judge\ hammer.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  animation: fadeUp 1.2s ease;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.hero-title span {
+  color: var(--secondary);
+}
+
+/* ===== DESCRIPTION ===== */
+.hero-description {
+  text-align: center;
+  padding: 30px 20px;
+  background: #f1f5f9;
+}
+
+.hero-description p {
+  max-width: 900px;
+  margin: auto;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+/* ===== CARD ===== */
+.card-section {
+  padding: 50px 20px;
+  background: var(--light);
+  display: flex;
+  justify-content: center;
+}
+
+.info-card {
+  display: flex;
+  gap: 30px;
+  max-width: 1100px;
+  padding: 30px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border: 2px solid rgba(1,162,182,0.2);
+
+  animation: fadeUp 1.2s ease;
+}
+
+/* TEXT */
+.card-text h2 {
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.card-text p {
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.highlight {
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+.highlight span {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* IMAGE */
+.card-image img {
+  width: 220px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .info-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .card-image img {
+    width: 150px;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* ===== SECTION ===== */
+.features-section {
+  padding: 60px 20px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+/* TITLE */
+.section-title {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  color: #64748b;
+  max-width: 800px;
+  margin: auto;
+  margin-bottom: 40px;
+}
+
+/* GRID */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* CARD */
+.feature-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: left;
+  border: 1px solid rgba(1,162,182,0.2);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* HOVER EFFECT 🔥 */
+.feature-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* IMAGE */
+.feature-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain; /* already good */
+  background: #f1f5f9; /* add this */
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  border-color: var(--primary); /* ADD THIS */
+}
+
+/* TEXT */
+.feature-card h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* BUTTONS */
+/* CTA BUTTONS (MATCH YOUR THEME) */
+.custom-btn {
+  border: 2px solid white;
+  color: white;
+  background: transparent;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 10px 22px;
+  margin: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+  background: white;
+  color: #01a2b6;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.cta-buttons {
+  margin-top: 40px;
+  padding: 30px;
+  border-radius: 12px;
+
+  background: linear-gradient(90deg, #01a2b6, #0fb5c7);
+}
+
+/* ANIMATION TRIGGER */
+.show {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: all 0.8s ease;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card h3 {
+  font-size: 1.1rem;
+}
+
+.section-title {
+  font-weight: 600;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
